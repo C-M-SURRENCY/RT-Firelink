@@ -1,0 +1,13 @@
+[target.riscv32imc-unknown-none-elf]
+runner = "espflash flash --monitor --ignore-app-descriptor"
+rustflags = [
+  "-C", "link-arg=-Tlinkall.x",
+  "-C", "link-arg=-Trt-firelink.x",
+  "-C", "force-frame-pointers",
+]
+
+[build]
+target = "riscv32imc-unknown-none-elf"
+
+[unstable]
+build-std = ["core", "alloc"] # Wi-Fi helper uses alloc
